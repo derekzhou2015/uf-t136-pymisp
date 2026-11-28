@@ -748,15 +748,15 @@ files = [
 
 [[package]]
 name = "extract-msg"
-version = "0.58.1"
+version = "0.58.3"
 description = "Extracts emails and attachments saved in Microsoft Outlook's .msg files"
 optional = true
 python-versions = ">=3.8"
 groups = ["main"]
 markers = "extra == \"email\""
 files = [
-    {file = "extract_msg-0.58.1-py3-none-any.whl", hash = "sha256:f5860620ba7bec9ba8a6795a25f3cdaca097a06c70009cd6e7fba5bbc108c986"},
-    {file = "extract_msg-0.58.1.tar.gz", hash = "sha256:ff92bde1b226732854869191c20920ccb4054db738c8a93d9e6d26e66253ed93"},
+    {file = "extract_msg-0.58.3-py3-none-any.whl", hash = "sha256:3a261d23bd6e0bb294ef4a519646ffc35cf520498e38eccf2b99bb7855b38814"},
+    {file = "extract_msg-0.58.3.tar.gz", hash = "sha256:2033871f1e6d475d82e7b726d3ec15c92bccff46094015d60f4d4dbfeadeb44b"},
 ]
 
 [package.dependencies]
@@ -2865,4 +2865,4 @@ virustotal = ["validators", "validators"]
 [metadata]
 lock-version = "2.1"
 python-versions = ">=3.11,<3.16"
-content-hash = "10b21e08d185193476383ae97884d5400bfa652cec56822f7a930a1e7e925ef1"
+content-hash = "040507175ba31b2a8b47d3fba26f70c6acababc00c7152b583b4e860e1deaa66"
