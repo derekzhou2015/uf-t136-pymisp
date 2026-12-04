@@ -43,7 +43,7 @@ docs = [
     "myst-parser (>=5.1.0) ; python_version >= \"3.13\""
 ]
 
-pdfexport = [ "reportlab (>=5.1.0)" ]
+pdfexport = [ "reportlab (>=5.1.3)" ]
 
 url = [ "pyfaup-rs (>=0.4,<0.5)" ]
 
