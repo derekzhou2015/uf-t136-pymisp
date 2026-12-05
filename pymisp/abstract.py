@@ -256,7 +256,21 @@ class AbstractMISP(MutableMapping, MISPFileCache, metaclass=ABCMeta):  # type: i
             try:
                 return dumps(self, default=pymisp_json_default, option=option).decode()
             except Exception as e:
-                raise InvalidMISPObject('OrJSON swallow the error') from e
+                # orjson wraps any exception raised by the ``default`` callback
+                # (for instance the template validation run by MISPObject.to_dict)
+                # in a TypeError and keeps the original error as ``__cause__``.
+                # Recover the real failure along the cause chain and re-raise it
+                # as the same exception type with the same message, so the
+                # orjson and stdlib json paths report the exact same template
+                # detail while the exception chain stays intact. When the chain
+                # does not contain an InvalidMISPObject, propagate the original
+                # failure untouched.
+                cause: BaseException | None = e
+                while cause is not None:
+                    if isinstance(cause, InvalidMISPObject):
+                        raise InvalidMISPObject(cause.message) from e
+                    cause = cause.__cause__
+                raise
 
         return dumps(self, default=pymisp_json_default, sort_keys=sort_keys, indent=indent)
 

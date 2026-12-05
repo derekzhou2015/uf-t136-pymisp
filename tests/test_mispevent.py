@@ -426,10 +426,7 @@ class TestMISPEvent(unittest.TestCase):
         with self.assertRaises(InvalidMISPObject) as e:
             # Fail on required
             self.mispevent.to_json(sort_keys=sort_keys, indent=indent)
-        if HAS_ORJSON:
-            self.assertEqual(e.exception.message, 'OrJSON swallow the error')
-        else:
-            self.assertEqual(e.exception.message, '{\'member3\'} are required.')
+        self.assertEqual(e.exception.message, "{'member3'} are required.")
 
         a: MISPAttribute = self.mispevent.objects[0].add_attribute('member3', value='foo')
         del a.uuid
@@ -437,10 +434,7 @@ class TestMISPEvent(unittest.TestCase):
             # Fail on requiredOneOf
             self.mispevent.to_json(sort_keys=sort_keys, indent=indent)
 
-        if HAS_ORJSON:
-            self.assertEqual(e.exception.message, 'OrJSON swallow the error')
-        else:
-            self.assertEqual(e.exception.message, 'At least one of the following attributes is required: member1, member2')
+        self.assertEqual(e.exception.message, 'At least one of the following attributes is required: member1, member2')
 
         a = self.mispevent.objects[0].add_attribute('member1', value='bar')
         del a.uuid
@@ -449,10 +443,7 @@ class TestMISPEvent(unittest.TestCase):
         with self.assertRaises(InvalidMISPObject) as e:
             # member1 is not a multiple
             self.mispevent.to_json(sort_keys=sort_keys, indent=indent)
-        if HAS_ORJSON:
-            self.assertEqual(e.exception.message, 'OrJSON swallow the error')
-        else:
-            self.assertEqual(e.exception.message, 'Multiple occurrences of member1 is not allowed')
+        self.assertEqual(e.exception.message, 'Multiple occurrences of member1 is not allowed')
 
         self.mispevent.objects[0].attributes = self.mispevent.objects[0].attributes[:2]
         self.mispevent.objects[0].uuid = 'a'
@@ -470,20 +461,14 @@ class TestMISPEvent(unittest.TestCase):
         with self.assertRaises(InvalidMISPObject) as e:
             # Fail on required
             self.mispevent.to_json(sort_keys=sort_keys, indent=indent)
-        if HAS_ORJSON:
-            self.assertEqual(e.exception.message, 'OrJSON swallow the error')
-        else:
-            self.assertEqual(e.exception.message, '{\'member3\'} are required.')
+        self.assertEqual(e.exception.message, "{'member3'} are required.")
 
         a: MISPAttribute = self.mispevent.objects[0].add_attribute('member3', value='foo')
         del a.uuid
         with self.assertRaises(InvalidMISPObject) as e:
             # Fail on requiredOneOf
             self.mispevent.to_json(sort_keys=sort_keys, indent=indent)
-        if HAS_ORJSON:
-            self.assertEqual(e.exception.message, 'OrJSON swallow the error')
-        else:
-            self.assertEqual(e.exception.message, 'At least one of the following attributes is required: member1, member2')
+        self.assertEqual(e.exception.message, 'At least one of the following attributes is required: member1, member2')
 
         a = self.mispevent.objects[0].add_attribute('member1', value='bar')
         del a.uuid
@@ -492,10 +477,7 @@ class TestMISPEvent(unittest.TestCase):
         with self.assertRaises(InvalidMISPObject) as e:
             # member1 is not a multiple
             self.mispevent.to_json(sort_keys=sort_keys, indent=indent)
-        if HAS_ORJSON:
-            self.assertEqual(e.exception.message, 'OrJSON swallow the error')
-        else:
-            self.assertEqual(e.exception.message, 'Multiple occurrences of member1 is not allowed')
+        self.assertEqual(e.exception.message, 'Multiple occurrences of member1 is not allowed')
 
         self.mispevent.objects[0].attributes = self.mispevent.objects[0].attributes[:2]
         self.mispevent.objects[0].uuid = 'a'
