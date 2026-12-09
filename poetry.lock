@@ -2358,18 +2358,20 @@ test = ["defusedxml (>=0.7.1)"]
 
 [[package]]
 name = "sphinx-autodoc-typehints"
-version = "3.17.5"
+version = "3.17.10"
 description = "Render Python type hints in Sphinx autodoc documentation"
 optional = true
 python-versions = ">=3.12"
 groups = ["main"]
 markers = "python_version >= \"3.13\" and extra == \"docs\""
 files = [
-    {file = "sphinx_autodoc_typehints-3.17.5-py3-none-any.whl", hash = "sha256:6cf3aa57b85bb5991ad8892872c87acde794efbd2fd280a73b64c33681c4d2f1"},
-    {file = "sphinx_autodoc_typehints-3.17.5.tar.gz", hash = "sha256:8eaad05b05b765b3bb4c2cf1c1410eacce9d31a156d92cac9eb21a0a9099c90d"},
+    {file = "sphinx_autodoc_typehints-3.17.10-py3-none-any.whl", hash = "sha256:dfa904d0b66587ec819ab60857f267ddb6c7d562c2a0732d65d93fc15da99a78"},
+    {file = "sphinx_autodoc_typehints-3.17.10.tar.gz", hash = "sha256:5d90182f232559e55da51375056360f6348de3c24f1c5df87737cbe9eaa8a443"},
 ]
 
 [package.dependencies]
+docutils = ">=0.21"
+pygments = ">=2.17"
 sphinx = ">=9.1"
 typing-extensions = {version = ">=4.16", markers = "python_version < \"3.15\""}
 
@@ -2865,4 +2867,4 @@ virustotal = ["validators", "validators"]
 [metadata]
 lock-version = "2.1"
 python-versions = ">=3.11,<3.16"
-content-hash = "10b21e08d185193476383ae97884d5400bfa652cec56822f7a930a1e7e925ef1"
+content-hash = "792a393c6395eafb6f0bc5c3f278393e74e135ecbbb95bc9966dfd937cb67d95"
